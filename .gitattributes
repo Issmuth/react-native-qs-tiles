@@ -1,3 +1,6 @@
+# Prettier expects LF, also on Windows, where Git converts files to CRLF by default
+* text=auto eol=lf
+
 *.pbxproj -text
 # specific for windows script files
 *.bat text eol=crlf
