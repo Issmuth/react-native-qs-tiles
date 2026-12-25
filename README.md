@@ -131,7 +131,7 @@ Then set `"main": "index.js"` in `package.json`.
 
 ### Control Center on iOS
 
-> **Experimental.** The generated Swift code has not been built with Xcode or tested on a device yet. Please [open an issue](https://github.com/Issmuth/react-native-qs-tiles/issues) if it does not work for you.
+> **Experimental.** The generated Swift code builds with Xcode 26, but nobody has tested the button on a device yet. Please [open an issue](https://github.com/Issmuth/react-native-qs-tiles/issues) if it does not work for you.
 
 iOS 18 and above let users add buttons of your app to Control Center, the lock screen and the Action button. A button can only open your app, so this works for tiles with `openUrl`:
 
