@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">QsTilesExample</string>
+    <string name="tile_focus">Focus mode</string>
+    <string name="tile_scan">Scan code</string>
+</resources>

@@ -1,0 +1,192 @@
+{
+  "name": "react-native-qs-tiles",
+  "version": "0.1.0",
+  "description": "Android Quick Settings tiles and iOS Control Center buttons for React Native, with taps handled in JavaScript on Android",
+  "main": "./lib/module/index.js",
+  "types": "./lib/typescript/src/index.d.ts",
+  "exports": {
+    ".": {
+      "react-native-qs-tiles-source": "./src/index.ts",
+      "types": "./lib/typescript/src/index.d.ts",
+      "default": "./lib/module/index.js"
+    },
+    "./app.plugin.js": "./app.plugin.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "plugin",
+    "app.plugin.js",
+    "react-native.config.js",
+    "CHANGELOG.md",
+    "!android/build",
+    "!android/gradle",
+    "!android/gradlew",
+    "!android/gradlew.bat",
+    "!android/local.properties",
+    "!android/src/test",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__",
+    "!**/.*"
+  ],
+  "scripts": {
+    "example": "yarn workspace react-native-qs-tiles-example",
+    "clean": "del-cli android/build example/android/build example/android/app/build lib",
+    "prepare": "bob build",
+    "prepublishOnly": "yarn typecheck && yarn lint && yarn test",
+    "typecheck": "tsc",
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "test": "jest",
+    "test:android": "cd example/android && ./gradlew :react-native-qs-tiles:testDebugUnitTest"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "expo-config-plugin",
+    "android",
+    "ios",
+    "quick-settings",
+    "quick-settings-tile",
+    "tile",
+    "tileservice",
+    "control-center",
+    "controlwidget",
+    "notification-panel",
+    "headless-js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Issmuth/react-native-qs-tiles.git"
+  },
+  "author": "Issmuth (https://github.com/Issmuth)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Issmuth/react-native-qs-tiles/issues"
+  },
+  "homepage": "https://github.com/Issmuth/react-native-qs-tiles#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@eslint/compat": "^2.1.1",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.5",
+    "@expo/config-plugins": "~58.0.15",
+    "@jest/globals": "^29.7.0",
+    "@react-native/babel-preset": "0.89.0",
+    "@react-native/eslint-config": "0.89.0",
+    "@react-native/jest-preset": "0.89.0",
+    "@types/react": "^19.2.0",
+    "del-cli": "^8.0.1",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-ft-flow": "^3.0.11",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^29.7.0",
+    "prettier": "^3.9.10",
+    "react": "19.3.0",
+    "react-native": "0.89.0",
+    "react-native-builder-bob": "^0.44.2",
+    "turbo": "^2.11.10",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@bacons/apple-targets": ">=4.0.0",
+    "expo": ">=54.0.0",
+    "react": "*",
+    "react-native": ">=0.80.0"
+  },
+  "peerDependenciesMeta": {
+    "@bacons/apple-targets": {
+      "optional": true
+    },
+    "expo": {
+      "optional": true
+    }
+  },
+  "workspaces": [
+    "example"
+  ],
+  "packageManager": "yarn@4.18.1",
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      [
+        "typescript",
+        {
+          "project": "tsconfig.build.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "QsTilesSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.qstiles"
+    }
+  },
+  "prettier": {
+    "quoteProps": "consistent",
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false
+  },
+  "jest": {
+    "projects": [
+      {
+        "displayName": "api",
+        "preset": "@react-native/jest-preset",
+        "testEnvironmentOptions": {
+          "customExportConditions": [
+            "require",
+            "react-native",
+            "react-native-qs-tiles-source"
+          ]
+        },
+        "testMatch": [
+          "<rootDir>/src/**/*.test.ts"
+        ],
+        "modulePathIgnorePatterns": [
+          "<rootDir>/example/node_modules",
+          "<rootDir>/lib/"
+        ]
+      },
+      {
+        "displayName": "plugin",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/plugin/**/*.test.js"
+        ],
+        "moduleNameMapper": {
+          "^expo/config-plugins$": "@expo/config-plugins"
+        },
+        "modulePathIgnorePatterns": [
+          "<rootDir>/example/node_modules",
+          "<rootDir>/lib/"
+        ]
+      }
+    ]
+  },
+  "create-react-native-library": {
+    "type": "turbo-module",
+    "languages": "kotlin-objc",
+    "tools": [
+      "eslint",
+      "jest"
+    ],
+    "version": "0.65.0"
+  }
+}
